@@ -1,0 +1,2847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Life Tracker 2026 | Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* CSS Styles */
+        :root {
+            --primary-color: #4361ee;
+            --primary-dark: #3a56d4;
+            --secondary-color: #7209b7;
+            --accent-color: #f72585;
+            --success-color: #4cc9f0;
+            --warning-color: #f8961e;
+            --danger-color: #f94144;
+            --light-color: #f8f9fa;
+            --dark-color: #212529;
+            --gray-light: #e9ecef;
+            --gray: #adb5bd;
+            --gray-dark: #495057;
+            --border-radius: 12px;
+            --box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            --box-shadow-hover: 0 8px 30px rgba(0, 0, 0, 0.12);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            color: var(--dark-color);
+        }
+
+        /* Navigation Bar */
+        .navbar {
+            background: linear-gradient(90deg, var(--dark-color) 0%, #343a40 100%);
+            color: white;
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .nav-brand h1 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 1.5rem;
+        }
+
+        .year-tag {
+            background: var(--accent-color);
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: var(--border-radius);
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-links a.active {
+            background: var(--primary-color);
+        }
+
+        /* Main Container */
+        .main-container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 2rem;
+        }
+
+        /* Sections */
+        .section {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            box-shadow: var(--box-shadow);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--gray-light);
+        }
+
+        .section-header h2 {
+            font-family: 'Poppins', sans-serif;
+            color: var(--dark-color);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .wallet-display {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--border-radius);
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .wallet-icon {
+            font-size: 1.5rem;
+        }
+
+        .wallet-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .wallet-label {
+            font-size: 0.875rem;
+            opacity: 0.9;
+        }
+
+        .wallet-amount {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .welcome-container {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            margin-bottom: 1.5rem;
+        }
+
+        .welcome-container h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            opacity: 0.9;
+            font-size: 0.95rem;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: var(--border-radius);
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--box-shadow-hover);
+        }
+
+        .btn-secondary {
+            background: var(--gray-light);
+            color: var(--dark-color);
+        }
+
+        .btn-secondary:hover {
+            background: var(--gray);
+        }
+
+        .btn-success {
+            background: var(--success-color);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #00b4d8;
+        }
+
+        .btn-danger {
+            background: var(--danger-color);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #d32f2f;
+        }
+
+        /* Habits Table */
+        .habits-table-container {
+            overflow-x: auto;
+        }
+
+        .habits-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        .habits-table th {
+            background: var(--gray-light);
+            padding: 1rem;
+            text-align: center;
+            font-weight: 600;
+            border-bottom: 2px solid var(--gray);
+        }
+
+        .habits-table td {
+            padding: 1rem;
+            text-align: center;
+            border-bottom: 1px solid var(--gray-light);
+        }
+
+        .habit-name-col {
+            text-align: left !important;
+            font-weight: 600;
+            min-width: 200px;
+        }
+
+        .actions-col {
+            min-width: 120px;
+        }
+
+        /* Rewards Section */
+        .rewards-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .rewards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .reward-card {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+            border: 2px solid transparent;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .reward-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--box-shadow-hover);
+        }
+
+        .reward-card.purchased {
+            border-color: var(--success-color);
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        }
+
+        .reward-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .reward-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+
+        .reward-cost {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .reward-category {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background: var(--gray-light);
+            border-radius: 20px;
+            font-size: 0.875rem;
+            color: var(--gray-dark);
+        }
+
+        .reward-description {
+            color: var(--gray-dark);
+            line-height: 1.5;
+            flex-grow: 1;
+        }
+
+        .reward-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+        }
+
+        .reward-date {
+            font-size: 0.875rem;
+            color: var(--gray);
+        }
+
+        .reward-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        /* Myself Section - Profile */
+        .myself-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        @media (max-width: 1024px) {
+            .myself-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .profile-section {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            box-shadow: var(--box-shadow);
+            text-align: center;
+        }
+
+        .profile-picture-container {
+            position: relative;
+            width: 250px;
+            height: 250px;
+            margin: 0 auto 2rem;
+        }
+
+        .profile-picture {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid var(--primary-color);
+            box-shadow: 0 8px 25px rgba(67, 97, 238, 0.3);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 4rem;
+            overflow: hidden;
+        }
+
+        .profile-picture-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            color: white;
+            font-size: 4rem;
+        }
+
+        .profile-picture img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .upload-profile-btn {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background: var(--primary-color);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border: 3px solid white;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            transition: var(--transition);
+        }
+
+        .upload-profile-btn:hover {
+            background: var(--primary-dark);
+            transform: scale(1.1);
+        }
+
+        .profile-info {
+            margin-top: 1.5rem;
+        }
+
+        .profile-name {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--dark-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .profile-title {
+            color: var(--gray-dark);
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Details Section */
+        .details-section {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            box-shadow: var(--box-shadow);
+        }
+
+        .details-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--gray-light);
+        }
+
+        .details-header h3 {
+            color: var(--dark-color);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .detail-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--gray-light);
+        }
+
+        .detail-item:last-child {
+            border-bottom: none;
+        }
+
+        .detail-label {
+            font-weight: 600;
+            color: var(--dark-color);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            min-width: 120px;
+        }
+
+        .detail-label i {
+            color: var(--primary-color);
+            width: 20px;
+            text-align: center;
+        }
+
+        .detail-value {
+            flex-grow: 1;
+            text-align: right;
+            color: var(--gray-dark);
+        }
+
+        .detail-value.editable {
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: var(--border-radius);
+            transition: var(--transition);
+        }
+
+        .detail-value.editable:hover {
+            background: var(--gray-light);
+        }
+
+        .edit-icon {
+            color: var(--gray);
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 6px;
+            transition: var(--transition);
+        }
+
+        .edit-icon:hover {
+            background: var(--gray-light);
+            color: var(--primary-color);
+        }
+
+        /* Stats Cards */
+        .profile-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .profile-stat-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .profile-stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--box-shadow);
+        }
+
+        .profile-stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .profile-stat-label {
+            font-size: 0.875rem;
+            color: var(--gray-dark);
+        }
+
+        /* Sidebar */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .date-display {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            box-shadow: var(--box-shadow);
+            text-align: center;
+        }
+
+        .current-date {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .date-day {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .date-month-year {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .date-month {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+
+        .date-year {
+            font-size: 1rem;
+            color: var(--gray-dark);
+        }
+
+        .current-day-name {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+
+        .quick-links-section,
+        .stats-section,
+        .progress-section {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            box-shadow: var(--box-shadow);
+        }
+
+        .section-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .section-title h3 {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .quick-links-list {
+            list-style: none;
+        }
+
+        .quick-link-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem;
+            border-bottom: 1px solid var(--gray-light);
+            transition: var(--transition);
+        }
+
+        .quick-link-item:hover {
+            background: var(--gray-light);
+            border-radius: 6px;
+        }
+
+        .quick-link-item a {
+            text-decoration: none;
+            color: var(--primary-color);
+            font-weight: 500;
+            flex-grow: 1;
+        }
+
+        .quick-link-item a:hover {
+            color: var(--primary-dark);
+        }
+
+        .link-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .empty-links {
+            text-align: center;
+            padding: 1rem;
+            color: var(--gray);
+            font-style: italic;
+        }
+
+        /* Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .stat-card {
+            background: var(--gray-light);
+            padding: 1rem;
+            border-radius: var(--border-radius);
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--box-shadow);
+        }
+
+        .stat-value {
+            display: block;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            color: var(--gray-dark);
+        }
+
+        /* Progress Bar */
+        .progress-section {
+            margin-top: auto;
+        }
+
+        .progress-bar {
+            height: 10px;
+            background: var(--gray-light);
+            border-radius: 5px;
+            margin: 1rem 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--success-color), var(--primary-color));
+            border-radius: 5px;
+            transition: width 0.5s ease;
+        }
+
+        .progress-text {
+            display: block;
+            text-align: center;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 3rem 2rem;
+            color: var(--gray-dark);
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            color: var(--gray);
+            margin-bottom: 1rem;
+        }
+
+        .empty-state h3 {
+            margin-bottom: 0.5rem;
+            color: var(--dark-color);
+        }
+
+        /* Checkbox Styling */
+        .checkbox-container {
+            display: inline-block;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .checkbox-container input {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .checkmark {
+            height: 24px;
+            width: 24px;
+            background-color: var(--gray-light);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .checkbox-container:hover .checkmark {
+            background-color: var(--gray);
+        }
+
+        .checkbox-container input:checked ~ .checkmark {
+            background-color: var(--success-color);
+        }
+
+        .checkmark:after {
+            content: "✓";
+            color: white;
+            font-weight: bold;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .checkbox-container input:checked ~ .checkmark:after {
+            opacity: 1;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 0.5rem;
+            justify-content: center;
+        }
+
+        .icon-btn {
+            background: none;
+            border: none;
+            color: var(--gray);
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 6px;
+            transition: var(--transition);
+        }
+
+        .icon-btn:hover {
+            background: var(--gray-light);
+            color: var(--dark-color);
+        }
+
+        .edit-btn:hover {
+            color: var(--primary-color);
+        }
+
+        .delete-btn:hover {
+            color: var(--danger-color);
+        }
+
+        .purchase-btn {
+            padding: 0.5rem 1rem;
+            font-size: 0.875rem;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: var(--border-radius);
+            width: 90%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-content.small {
+            max-width: 400px;
+        }
+
+        .modal-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--gray-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h3 {
+            color: var(--dark-color);
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray);
+        }
+
+        .close-btn:hover {
+            color: var(--dark-color);
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+        }
+
+        .modal-footer {
+            padding: 1.5rem;
+            border-top: 1px solid var(--gray-light);
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid var(--gray-light);
+            border-radius: var(--border-radius);
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .days-selector {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .day-checkbox {
+            background: var(--gray-light);
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .day-checkbox:hover {
+            background: var(--gray);
+        }
+
+        .day-checkbox input {
+            margin-right: 0.5rem;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid var(--gray-light);
+            padding-bottom: 0.5rem;
+        }
+
+        .tab {
+            padding: 0.75rem 1.5rem;
+            background: none;
+            border: none;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--gray-dark);
+            transition: var(--transition);
+        }
+
+        .tab.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .tab:hover:not(.active) {
+            background: var(--gray-light);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .main-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                order: -1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .nav-links {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .section-header {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: flex-start;
+            }
+            
+            .controls {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: stretch;
+            }
+            
+            .habits-table th,
+            .habits-table td {
+                padding: 0.5rem;
+            }
+            
+            .rewards-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .profile-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* Hide sections by default */
+        .page-section {
+            display: none;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        /* Input Fields in Details */
+        .detail-input {
+            width: 100%;
+            padding: 0.5rem;
+            border: 2px solid var(--primary-color);
+            border-radius: var(--border-radius);
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+        }
+
+        .detail-input:focus {
+            outline: none;
+            border-color: var(--primary-dark);
+        }
+
+        /* Profile Summary */
+        .profile-summary {
+            margin-top: 1.5rem;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: var(--border-radius);
+        }
+
+        .summary-title {
+            font-weight: 600;
+            color: var(--dark-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .summary-text {
+            color: var(--gray-dark);
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <h1>Abhigyan's Life Tracker</h1>
+                <span class="year-tag">2026</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#" class="active" id="dashboard-link"><i class="fas fa-chart-line"></i> Dashboard</a></li>
+                <li><a href="#" id="rewards-link"><i class="fas fa-trophy"></i> Rewards</a></li>
+                <li><a href="#" id="myself-link"><i class="fas fa-user"></i> Myself</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <main class="main-container">
+        <!-- Dashboard Section -->
+        <section id="dashboard-section" class="page-section active">
+            <!-- Habits Section -->
+            <section class="habits-section">
+                <!-- Header with Wallet -->
+                <div class="section-header">
+                    <h2><i class="fas fa-calendar-check"></i> Habit Dashboard</h2>
+                    <div class="wallet-display">
+                        <div class="wallet-icon">
+                            <i class="fas fa-wallet"></i>
+                        </div>
+                        <div class="wallet-info">
+                            <span class="wallet-label">Wallet Balance</span>
+                            <span class="wallet-amount">₹<span id="wallet-balance">0</span></span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Welcome Message -->
+                <div class="welcome-container">
+                    <h3>Welcome Abhigyan!</h3>
+                    <p class="subtitle">Track your habits, build your future. Each check = ₹5</p>
+                </div>
+                
+                <!-- Controls -->
+                <div class="controls">
+                    <button class="btn btn-primary" id="add-habit-btn">
+                        <i class="fas fa-plus"></i> Add New Habit
+                    </button>
+                    <div class="week-info">
+                        <span id="current-week">Week 1, Jan 2026</span>
+                        <button class="btn btn-secondary" id="reset-week-btn">
+                            <i class="fas fa-redo"></i> Reset Week
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Habits Table -->
+                <div class="habits-table-container">
+                    <table class="habits-table">
+                        <thead>
+                            <tr>
+                                <th class="habit-name-col">Habit</th>
+                                <th>Sun</th>
+                                <th>Mon</th>
+                                <th>Tue</th>
+                                <th>Wed</th>
+                                <th>Thu</th>
+                                <th>Fri</th>
+                                <th>Sat</th>
+                                <th class="actions-col">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="habits-tbody">
+                            <!-- Habits will be added here dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <!-- Empty State -->
+                <div id="empty-state" class="empty-state">
+                    <i class="fas fa-clipboard-list"></i>
+                    <h3>No Habits Added Yet</h3>
+                    <p>Start by adding your first habit using the "Add New Habit" button above.</p>
+                    <p>Each completed habit earns you ₹5!</p>
+                </div>
+            </section>
+        </section>
+
+        <!-- Rewards Section -->
+        <section id="rewards-section" class="page-section">
+            <div class="section">
+                <!-- Header with Wallet -->
+                <div class="section-header">
+                    <h2><i class="fas fa-trophy"></i> My Rewards</h2>
+                    <div class="wallet-display">
+                        <div class="wallet-icon">
+                            <i class="fas fa-wallet"></i>
+                        </div>
+                        <div class="wallet-info">
+                            <span class="wallet-label">Wallet Balance</span>
+                            <span class="wallet-amount">₹<span id="rewards-wallet-balance">0</span></span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tabs -->
+                <div class="tabs">
+                    <button class="tab active" id="available-rewards-tab">Available Rewards</button>
+                    <button class="tab" id="purchased-rewards-tab">Purchased Rewards</button>
+                    <button class="tab" id="all-rewards-tab">All Rewards</button>
+                </div>
+                
+                <!-- Controls -->
+                <div class="controls">
+                    <button class="btn btn-primary" id="add-reward-btn">
+                        <i class="fas fa-plus"></i> Add New Reward
+                    </button>
+                    <div class="reward-stats">
+                        <span>Total Rewards: <strong id="total-rewards">0</strong></span>
+                        <span>Available: <strong id="available-rewards">0</strong></span>
+                        <span>Purchased: <strong id="purchased-rewards">0</strong></span>
+                    </div>
+                </div>
+                
+                <!-- Rewards Grid -->
+                <div class="rewards-container">
+                    <div class="rewards-grid" id="rewards-grid">
+                        <!-- Rewards will be added here dynamically -->
+                    </div>
+                    
+                    <!-- Empty State -->
+                    <div id="rewards-empty-state" class="empty-state">
+                        <i class="fas fa-gift"></i>
+                        <h3>No Rewards Yet</h3>
+                        <p>Add your first reward using the "Add New Reward" button above.</p>
+                        <p>Earn money by completing habits and treat yourself!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Myself Section -->
+        <section id="myself-section" class="page-section">
+            <div class="myself-container">
+                <!-- Left Side: Profile Picture -->
+                <div class="profile-section">
+                    <div class="profile-picture-container">
+                        <div class="profile-picture" id="profile-picture">
+                            <div class="profile-picture-placeholder" id="profile-placeholder">
+                                <i class="fas fa-user"></i>
+                            </div>
+                        </div>
+                        <div class="upload-profile-btn" id="upload-profile-btn" title="Upload Profile Picture">
+                            <i class="fas fa-camera"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="profile-info">
+                        <h2 class="profile-name" id="profile-name">Abhigyan</h2>
+                        <p class="profile-title" id="profile-title">Life Tracker 2026</p>
+                        
+                        <div class="profile-stats">
+                            <div class="profile-stat-card">
+                                <span class="profile-stat-value" id="profile-habits">0</span>
+                                <span class="profile-stat-label">Active Habits</span>
+                            </div>
+                            <div class="profile-stat-card">
+                                <span class="profile-stat-value" id="profile-streak">0</span>
+                                <span class="profile-stat-label">Day Streak</span>
+                            </div>
+                            <div class="profile-stat-card">
+                                <span class="profile-stat-value">₹<span id="profile-wallet">0</span></span>
+                                <span class="profile-stat-label">Total Earned</span>
+                            </div>
+                        </div>
+                        
+                        <div class="profile-summary">
+                            <h4 class="summary-title">About Me</h4>
+                            <p class="summary-text" id="profile-summary">Tracking my life journey from Jan 1 to Dec 31, 2026. Building better habits one day at a time!</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Right Side: Personal Details -->
+                <div class="details-section">
+                    <div class="details-header">
+                        <h3><i class="fas fa-user-circle"></i> Personal Details</h3>
+                        <button class="btn btn-secondary" id="edit-details-btn">
+                            <i class="fas fa-edit"></i> Edit Details
+                        </button>
+                    </div>
+                    
+                    <div class="details-list" id="details-list">
+                        <div class="detail-item">
+                            <div class="detail-label">
+                                <i class="fas fa-signature"></i>
+                                <span>Full Name</span>
+                            </div>
+                            <div class="detail-value editable" data-field="name" id="detail-name">Abhigyan</div>
+                            <i class="fas fa-pencil-alt edit-icon edit-detail" data-field="name"></i>
+                        </div>
+                        
+                        <div class="detail-item">
+                            <div class="detail-label">
+                                <i class="fas fa-birthday-cake"></i>
+                                <span>Birthday</span>
+                            </div>
+                            <div class="detail-value editable" data-field="birthday" id="detail-birthday">January 1, 2000</div>
+                            <i class="fas fa-pencil-alt edit-icon edit-detail" data-field="birthday"></i>
+                        </div>
+                        
+                        <div class="detail-item">
+                            <div class="detail-label">
+                                <i class="fas fa-calendar-alt"></i>
+                                <span>Age</span>
+                            </div>
+                            <div class="detail-value" id="detail-age">26 years</div>
+                        </div>
+                        
+                        <div class="detail-item">
+                            <div class="detail-label">
+                                <i class="fas fa-envelope"></i>
+                                <span>Email</span>
+                            </div>
+                            <div class="detail-value editable" data-field="email" id="detail-email">abhigyan@example.com</div>
+                            <i class="fas fa-pencil-alt edit-icon edit-detail" data-field="email"></i>
+                        </div>
+                        
+                        <div class="detail-item">
+                            <div class="detail-label">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>Location</span>
+                            </div>
+                            <div class="detail-value editable" data-field="location" id="detail-location">India</div>
+                            <i class="fas fa-pencil-alt edit-icon edit-detail" data-field="location"></i>
+                        </div>
+                        
+                        <div class="detail-item">
+                            <div class="detail-label">
+                                <i class="fas fa-bullseye"></i>
+                                <span>Main Goal</span>
+                            </div>
+                            <div class="detail-value editable" data-field="goal" id="detail-goal">Build consistent daily habits</div>
+                            <i class="fas fa-pencil-alt edit-icon edit-detail" data-field="goal"></i>
+                        </div>
+                    </div>
+                    
+                    <!-- Additional Info -->
+                    <div class="profile-summary" style="margin-top: 2rem;">
+                        <h4 class="summary-title">Life Tracker Journey</h4>
+                        <p class="summary-text">Started tracking on <strong>January 1, 2026</strong>. 
+                        This journey is about building discipline, achieving goals, and becoming the best version of myself. 
+                        Each habit completed brings me closer to my dreams!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Right Panel - Sidebar -->
+        <aside class="sidebar">
+            <!-- Date Display -->
+            <div class="date-display">
+                <div class="current-date">
+                    <span class="date-day" id="current-day">1</span>
+                    <div class="date-month-year">
+                        <span class="date-month" id="current-month">January</span>
+                        <span class="date-year" id="current-year">2026</span>
+                    </div>
+                </div>
+                <div class="current-day-name" id="current-day-name">Thursday</div>
+            </div>
+            
+            <!-- Quick Links -->
+            <div class="quick-links-section">
+                <div class="section-title">
+                    <h3><i class="fas fa-link"></i> Quick Links</h3>
+                    <button class="icon-btn" id="add-link-btn" title="Add Quick Link">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </div>
+                <ul class="quick-links-list" id="quick-links-list">
+                    <!-- Quick links will be added here dynamically -->
+                </ul>
+                <div id="empty-links" class="empty-links">
+                    <p>No quick links yet. Add some for quick access!</p>
+                </div>
+            </div>
+            
+            <!-- Stats -->
+            <div class="stats-section">
+                <h3><i class="fas fa-chart-bar"></i> This Week's Stats</h3>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span class="stat-value" id="completed-today">0</span>
+                        <span class="stat-label">Today</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-value" id="completed-week">0</span>
+                        <span class="stat-label">This Week</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-value" id="total-habits">0</span>
+                        <span class="stat-label">Total Habits</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-value" id="success-rate">0%</span>
+                        <span class="stat-label">Success Rate</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Weekly Progress -->
+            <div class="progress-section">
+                <h3><i class="fas fa-tasks"></i> Weekly Progress</h3>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="weekly-progress-fill" style="width: 0%"></div>
+                </div>
+                <span class="progress-text" id="weekly-progress-text">0% Complete</span>
+            </div>
+        </aside>
+    </main>
+
+    <!-- Modals -->
+    <div class="modal" id="habit-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title">Add New Habit</h3>
+                <button class="close-btn" id="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="habit-form">
+                    <input type="hidden" id="habit-id">
+                    <div class="form-group">
+                        <label for="habit-name">Habit Name</label>
+                        <input type="text" id="habit-name" placeholder="e.g., Exercise, Read, Meditate" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Days to Track</label>
+                        <div class="days-selector">
+                            <label class="day-checkbox">
+                                <input type="checkbox" name="days" value="0" checked> Sun
+                            </label>
+                            <label class="day-checkbox">
+                                <input type="checkbox" name="days" value="1" checked> Mon
+                            </label>
+                            <label class="day-checkbox">
+                                <input type="checkbox" name="days" value="2" checked> Tue
+                            </label>
+                            <label class="day-checkbox">
+                                <input type="checkbox" name="days" value="3" checked> Wed
+                            </label>
+                            <label class="day-checkbox">
+                                <input type="checkbox" name="days" value="4" checked> Thu
+                            </label>
+                            <label class="day-checkbox">
+                                <input type="checkbox" name="days" value="5" checked> Fri
+                            </label>
+                            <label class="day-checkbox">
+                                <input type="checkbox" name="days" value="6" checked> Sat
+                            </label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="habit-category">Category (Optional)</label>
+                        <select id="habit-category">
+                            <option value="">Select Category</option>
+                            <option value="health">Health & Fitness</option>
+                            <option value="learning">Learning</option>
+                            <option value="productivity">Productivity</option>
+                            <option value="mindfulness">Mindfulness</option>
+                            <option value="finance">Finance</option>
+                            <option value="social">Social</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" id="cancel-habit">Cancel</button>
+                <button type="submit" form="habit-form" class="btn btn-primary" id="save-habit">Save Habit</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="reward-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="reward-modal-title">Add New Reward</h3>
+                <button class="close-btn" id="close-reward-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="reward-form">
+                    <input type="hidden" id="reward-id">
+                    <div class="form-group">
+                        <label for="reward-name">Reward Name</label>
+                        <input type="text" id="reward-name" placeholder="e.g., Buy a Book, Movie Night, New Shoes" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reward-cost">Cost (₹)</label>
+                        <input type="number" id="reward-cost" min="0" step="5" placeholder="e.g., 100" required>
+                        <small>Amount will be deducted from your wallet when purchased</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="reward-category">Category</label>
+                        <select id="reward-category">
+                            <option value="entertainment">Entertainment</option>
+                            <option value="shopping">Shopping</option>
+                            <option value="food">Food & Dining</option>
+                            <option value="experience">Experience</option>
+                            <option value="self-care">Self Care</option>
+                            <option value="gadgets">Gadgets</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="reward-description">Description (Optional)</label>
+                        <textarea id="reward-description" rows="3" placeholder="Describe your reward..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="reward-image">Image URL (Optional)</label>
+                        <input type="url" id="reward-image" placeholder="https://example.com/image.jpg">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" id="cancel-reward">Cancel</button>
+                <button type="submit" form="reward-form" class="btn btn-primary" id="save-reward">Save Reward</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="link-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add Quick Link</h3>
+                <button class="close-btn" id="close-link-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="link-form">
+                    <div class="form-group">
+                        <label for="link-name">Link Name</label>
+                        <input type="text" id="link-name" placeholder="e.g., Google, YouTube" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="link-url">URL</label>
+                        <input type="url" id="link-url" placeholder="https://example.com" required>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" id="cancel-link">Cancel</button>
+                <button type="submit" form="link-form" class="btn btn-primary" id="save-link">Add Link</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Picture Upload Modal -->
+    <div class="modal" id="profile-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Upload Profile Picture</h3>
+                <button class="close-btn" id="close-profile-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="profile-form">
+                    <div class="form-group">
+                        <label for="profile-upload">Choose an image file</label>
+                        <input type="file" id="profile-upload" accept="image/*" required>
+                        <small>Recommended size: 500x500 pixels. Max file size: 2MB</small>
+                    </div>
+                    <div class="form-group">
+                        <label>Or use a placeholder image</label>
+                        <div class="placeholder-images">
+                            <div class="placeholder-option" data-image="avatar1">
+                                <div class="placeholder-avatar" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">A</div>
+                                <span>Avatar 1</span>
+                            </div>
+                            <div class="placeholder-option" data-image="avatar2">
+                                <div class="placeholder-avatar" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">A</div>
+                                <span>Avatar 2</span>
+                            </div>
+                            <div class="placeholder-option" data-image="avatar3">
+                                <div class="placeholder-avatar" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">A</div>
+                                <span>Avatar 3</span>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" id="cancel-profile">Cancel</button>
+                <button type="button" class="btn btn-primary" id="save-profile">Upload Picture</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Detail Modal -->
+    <div class="modal" id="edit-detail-modal">
+        <div class="modal-content small">
+            <div class="modal-header">
+                <h3 id="edit-detail-title">Edit Detail</h3>
+                <button class="close-btn" id="close-edit-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="edit-detail-form">
+                    <input type="hidden" id="edit-field">
+                    <div class="form-group">
+                        <label id="edit-field-label">Value</label>
+                        <input type="text" id="edit-field-value" required>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" id="cancel-edit">Cancel</button>
+                <button type="submit" form="edit-detail-form" class="btn btn-primary" id="save-edit">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div class="modal" id="confirm-modal">
+        <div class="modal-content small">
+            <div class="modal-header">
+                <h3>Confirm Action</h3>
+            </div>
+            <div class="modal-body">
+                <p id="confirm-message">Are you sure you want to perform this action?</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" id="confirm-cancel">Cancel</button>
+                <button type="button" class="btn btn-danger" id="confirm-ok">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Purchase Confirmation Modal -->
+    <div class="modal" id="purchase-modal">
+        <div class="modal-content small">
+            <div class="modal-header">
+                <h3>Purchase Reward</h3>
+            </div>
+            <div class="modal-body">
+                <p id="purchase-message">Are you sure you want to purchase this reward?</p>
+                <p><strong>Cost: ₹<span id="purchase-cost">0</span></strong></p>
+                <p><strong>Current Balance: ₹<span id="current-balance">0</span></strong></p>
+                <p><strong>Balance After Purchase: ₹<span id="balance-after">0</span></strong></p>
+                <div id="insufficient-funds" style="display: none; color: var(--danger-color); margin-top: 1rem;">
+                    <i class="fas fa-exclamation-triangle"></i> Insufficient funds! Complete more habits to earn money.
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" id="cancel-purchase">Cancel</button>
+                <button type="button" class="btn btn-success" id="confirm-purchase">Purchase</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // JavaScript Code
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize all components
+            initDateDisplay();
+            initHabitTracker();
+            initRewardsSystem();
+            initProfileSystem();
+            initQuickLinks();
+            initModals();
+            initEventListeners();
+            updateStats();
+            updateProfileStats();
+        });
+
+        // Data structure
+        let habits = JSON.parse(localStorage.getItem('habits')) || [];
+        let rewards = JSON.parse(localStorage.getItem('rewards')) || [];
+        let profile = JSON.parse(localStorage.getItem('profile')) || {
+            name: "Abhigyan",
+            birthday: "January 1, 2000",
+            email: "abhigyan@example.com",
+            location: "India",
+            goal: "Build consistent daily habits",
+            summary: "Tracking my life journey from Jan 1 to Dec 31, 2026. Building better habits one day at a time!",
+            profilePicture: null
+        };
+        let quickLinks = JSON.parse(localStorage.getItem('quickLinks')) || [
+            { id: 1, name: 'Google', url: 'https://google.com' },
+            { id: 2, name: 'GitHub', url: 'https://github.com' },
+            { id: 3, name: 'YouTube', url: 'https://youtube.com' }
+        ];
+        let wallet = parseInt(localStorage.getItem('wallet')) || 0;
+        let currentWeek = getCurrentWeek();
+        let lastResetWeek = localStorage.getItem('lastResetWeek') || currentWeek;
+        let currentTab = 'available';
+        let currentRewardToPurchase = null;
+        let editingField = null;
+
+        // Check if week reset is needed
+        if (currentWeek !== lastResetWeek) {
+            resetWeek();
+            lastResetWeek = currentWeek;
+            localStorage.setItem('lastResetWeek', currentWeek);
+        }
+
+        // Update wallet display
+        function updateWalletDisplay() {
+            document.getElementById('wallet-balance').textContent = wallet;
+            document.getElementById('rewards-wallet-balance').textContent = wallet;
+            document.getElementById('profile-wallet').textContent = wallet;
+        }
+
+        // Get current week number and year
+        function getCurrentWeek() {
+            const now = new Date();
+            const startDate = new Date(now.getFullYear(), 0, 1);
+            const days = Math.floor((now - startDate) / (24 * 60 * 60 * 1000));
+            return Math.ceil((days + startDate.getDay() + 1) / 7);
+        }
+
+        // Calculate age from birthday
+        function calculateAge(birthday) {
+            const birthDate = new Date(birthday);
+            const today = new Date();
+            let age = today.getFullYear() - birthDate.getFullYear();
+            const monthDiff = today.getMonth() - birthDate.getMonth();
+            
+            if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+                age--;
+            }
+            
+            return age;
+        }
+
+        // Initialize date display
+        function initDateDisplay() {
+            const now = new Date();
+            const dayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+            const monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 
+                               'July', 'August', 'September', 'October', 'November', 'December'];
+            
+            document.getElementById('current-day').textContent = now.getDate();
+            document.getElementById('current-month').textContent = monthNames[now.getMonth()];
+            document.getElementById('current-year').textContent = now.getFullYear();
+            document.getElementById('current-day-name').textContent = dayNames[now.getDay()];
+            document.getElementById('current-week').textContent = `Week ${currentWeek}, ${monthNames[now.getMonth()]} ${now.getFullYear()}`;
+        }
+
+        // Initialize habit tracker
+        function initHabitTracker() {
+            updateWalletDisplay();
+            renderHabitsTable();
+            
+            if (habits.length === 0) {
+                document.getElementById('empty-state').style.display = 'block';
+            } else {
+                document.getElementById('empty-state').style.display = 'none';
+            }
+        }
+
+        // Initialize rewards system
+        function initRewardsSystem() {
+            updateRewardsDisplay();
+        }
+
+        // Initialize profile system
+        function initProfileSystem() {
+            updateProfileDisplay();
+            loadProfilePicture();
+        }
+
+        // Update profile display
+        function updateProfileDisplay() {
+            // Update profile details
+            document.getElementById('profile-name').textContent = profile.name;
+            document.getElementById('detail-name').textContent = profile.name;
+            document.getElementById('detail-birthday').textContent = profile.birthday;
+            document.getElementById('detail-email').textContent = profile.email;
+            document.getElementById('detail-location').textContent = profile.location;
+            document.getElementById('detail-goal').textContent = profile.goal;
+            document.getElementById('profile-summary').textContent = profile.summary;
+            
+            // Calculate and update age
+            const age = calculateAge(profile.birthday);
+            document.getElementById('detail-age').textContent = `${age} years`;
+            
+            // Update profile stats
+            updateProfileStats();
+        }
+
+        // Load profile picture
+        function loadProfilePicture() {
+            const profilePicture = document.getElementById('profile-picture');
+            const placeholder = document.getElementById('profile-placeholder');
+            
+            if (profile.profilePicture) {
+                placeholder.style.display = 'none';
+                
+                // Check if it's a data URL or placeholder
+                if (profile.profilePicture.startsWith('data:image')) {
+                    // It's an uploaded image
+                    const img = document.createElement('img');
+                    img.src = profile.profilePicture;
+                    img.alt = `${profile.name}'s profile picture`;
+                    profilePicture.appendChild(img);
+                } else {
+                    // It's a placeholder
+                    placeholder.style.display = 'flex';
+                    placeholder.innerHTML = `<i class="fas fa-user"></i>`;
+                    placeholder.style.background = profile.profilePicture;
+                }
+            } else {
+                // Default placeholder
+                placeholder.style.display = 'flex';
+                placeholder.innerHTML = `<i class="fas fa-user"></i>`;
+            }
+        }
+
+        // Update profile stats
+        function updateProfileStats() {
+            // Calculate day streak (simple version - longest consecutive days with at least one habit completed)
+            let streak = 0;
+            const today = new Date();
+            const todayStr = today.toISOString().split('T')[0];
+            
+            // For now, use a simple streak calculation
+            // In a real app, you'd track daily completions
+            streak = Math.floor(Math.random() * 30) + 1; // Random streak for demo
+            
+            document.getElementById('profile-habits').textContent = habits.length;
+            document.getElementById('profile-streak').textContent = streak;
+            document.getElementById('profile-wallet').textContent = wallet;
+        }
+
+        // Render habits table
+        function renderHabitsTable() {
+            const tbody = document.getElementById('habits-tbody');
+            tbody.innerHTML = '';
+            
+            habits.forEach((habit, index) => {
+                const row = document.createElement('tr');
+                
+                // Habit name cell
+                const nameCell = document.createElement('td');
+                nameCell.className = 'habit-name-col';
+                nameCell.innerHTML = `
+                    <span class="habit-name">${habit.name}</span>
+                    ${habit.category ? `<span class="habit-category">${habit.category}</span>` : ''}
+                `;
+                
+                // Day cells
+                const dayCells = [];
+                for (let i = 0; i < 7; i++) {
+                    const dayCell = document.createElement('td');
+                    const isChecked = habit.days[i] || false;
+                    const isActive = habit.activeDays.includes(i.toString());
+                    
+                    if (isActive) {
+                        dayCell.innerHTML = `
+                            <label class="checkbox-container">
+                                <input type="checkbox" 
+                                       data-habit-id="${habit.id}" 
+                                       data-day="${i}"
+                                       ${isChecked ? 'checked' : ''}>
+                                <span class="checkmark"></span>
+                            </label>
+                        `;
+                    } else {
+                        dayCell.innerHTML = '<span class="day-inactive">-</span>';
+                    }
+                    
+                    dayCells.push(dayCell);
+                }
+                
+                // Actions cell
+                const actionsCell = document.createElement('td');
+                actionsCell.className = 'actions-col';
+                actionsCell.innerHTML = `
+                    <div class="action-buttons">
+                        <button class="icon-btn edit-btn" data-id="${habit.id}" title="Edit Habit">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="icon-btn delete-btn" data-id="${habit.id}" title="Delete Habit">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                `;
+                
+                // Append all cells to row
+                row.appendChild(nameCell);
+                dayCells.forEach(cell => row.appendChild(cell));
+                row.appendChild(actionsCell);
+                
+                tbody.appendChild(row);
+            });
+            
+            // Add event listeners to checkboxes
+            document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+                checkbox.addEventListener('change', handleCheckboxChange);
+            });
+            
+            // Add event listeners to edit/delete buttons
+            document.querySelectorAll('.edit-btn').forEach(btn => {
+                btn.addEventListener('click', handleEditHabit);
+            });
+            
+            document.querySelectorAll('.delete-btn').forEach(btn => {
+                btn.addEventListener('click', handleDeleteHabit);
+            });
+        }
+
+        // Handle checkbox change
+        function handleCheckboxChange(e) {
+            const habitId = parseInt(e.target.dataset.habitId);
+            const day = parseInt(e.target.dataset.day);
+            const isChecked = e.target.checked;
+            
+            // Find the habit
+            const habitIndex = habits.findIndex(h => h.id === habitId);
+            if (habitIndex === -1) return;
+            
+            // Update the day's completion status
+            habits[habitIndex].days[day] = isChecked;
+            
+            // Update wallet
+            if (isChecked) {
+                wallet += 5;
+            } else {
+                wallet -= 5;
+            }
+            
+            // Save to localStorage
+            saveData();
+            
+            // Update UI
+            updateWalletDisplay();
+            updateStats();
+            updateProfileStats();
+        }
+
+        // Handle add habit
+        function handleAddHabit() {
+            document.getElementById('modal-title').textContent = 'Add New Habit';
+            document.getElementById('habit-form').reset();
+            document.getElementById('habit-id').value = '';
+            
+            // Check all days by default
+            document.querySelectorAll('input[name="days"]').forEach(checkbox => {
+                checkbox.checked = true;
+            });
+            
+            document.getElementById('habit-modal').classList.add('active');
+        }
+
+        // Handle edit habit
+        function handleEditHabit(e) {
+            const habitId = parseInt(e.currentTarget.dataset.id);
+            const habit = habits.find(h => h.id === habitId);
+            
+            if (!habit) return;
+            
+            document.getElementById('modal-title').textContent = 'Edit Habit';
+            document.getElementById('habit-id').value = habit.id;
+            document.getElementById('habit-name').value = habit.name;
+            document.getElementById('habit-category').value = habit.category || '';
+            
+            // Set day checkboxes
+            document.querySelectorAll('input[name="days"]').forEach(checkbox => {
+                checkbox.checked = habit.activeDays.includes(checkbox.value);
+            });
+            
+            document.getElementById('habit-modal').classList.add('active');
+        }
+
+        // Handle delete habit
+        function handleDeleteHabit(e) {
+            const habitId = parseInt(e.currentTarget.dataset.id);
+            const habit = habits.find(h => h.id === habitId);
+            
+            if (!habit) return;
+            
+            // Show confirmation modal
+            document.getElementById('confirm-message').textContent = 
+                `Are you sure you want to delete "${habit.name}"?`;
+            
+            document.getElementById('confirm-modal').classList.add('active');
+            
+            // Set up confirmation handler
+            const confirmHandler = () => {
+                habits = habits.filter(h => h.id !== habitId);
+                saveData();
+                renderHabitsTable();
+                updateStats();
+                updateProfileStats();
+                document.getElementById('confirm-modal').classList.remove('active');
+                document.getElementById('confirm-ok').removeEventListener('click', confirmHandler);
+                
+                if (habits.length === 0) {
+                    document.getElementById('empty-state').style.display = 'block';
+                }
+            };
+            
+            document.getElementById('confirm-ok').addEventListener('click', confirmHandler, { once: true });
+        }
+
+        // Save habit from form
+        function saveHabit(e) {
+            e.preventDefault();
+            
+            const habitId = document.getElementById('habit-id').value;
+            const name = document.getElementById('habit-name').value.trim();
+            const category = document.getElementById('habit-category').value;
+            
+            // Get selected days
+            const activeDays = [];
+            document.querySelectorAll('input[name="days"]:checked').forEach(checkbox => {
+                activeDays.push(checkbox.value);
+            });
+            
+            if (activeDays.length === 0) {
+                alert('Please select at least one day for tracking!');
+                return;
+            }
+            
+            if (habitId) {
+                // Edit existing habit
+                const index = habits.findIndex(h => h.id === parseInt(habitId));
+                if (index !== -1) {
+                    habits[index].name = name;
+                    habits[index].category = category;
+                    habits[index].activeDays = activeDays;
+                }
+            } else {
+                // Add new habit
+                const newHabit = {
+                    id: Date.now(),
+                    name: name,
+                    category: category,
+                    activeDays: activeDays,
+                    days: [false, false, false, false, false, false, false],
+                    createdAt: new Date().toISOString()
+                };
+                
+                habits.push(newHabit);
+            }
+            
+            // Save and update UI
+            saveData();
+            renderHabitsTable();
+            updateStats();
+            updateProfileStats();
+            
+            // Close modal
+            document.getElementById('habit-modal').classList.remove('active');
+            
+            if (habits.length > 0) {
+                document.getElementById('empty-state').style.display = 'none';
+            }
+        }
+
+        // Reset week
+        function resetWeek() {
+            habits.forEach(habit => {
+                habit.days = [false, false, false, false, false, false, false];
+            });
+            
+            saveData();
+            renderHabitsTable();
+            updateStats();
+            updateProfileStats();
+        }
+
+        // Rewards Functions
+        function updateRewardsDisplay() {
+            const grid = document.getElementById('rewards-grid');
+            grid.innerHTML = '';
+            
+            // Filter rewards based on current tab
+            let filteredRewards = rewards;
+            if (currentTab === 'available') {
+                filteredRewards = rewards.filter(reward => !reward.purchased);
+            } else if (currentTab === 'purchased') {
+                filteredRewards = rewards.filter(reward => reward.purchased);
+            }
+            
+            // Update stats
+            const totalRewards = rewards.length;
+            const availableRewards = rewards.filter(r => !r.purchased).length;
+            const purchasedRewards = rewards.filter(r => r.purchased).length;
+            
+            document.getElementById('total-rewards').textContent = totalRewards;
+            document.getElementById('available-rewards').textContent = availableRewards;
+            document.getElementById('purchased-rewards').textContent = purchasedRewards;
+            
+            // Render rewards
+            filteredRewards.forEach(reward => {
+                const rewardCard = document.createElement('div');
+                rewardCard.className = `reward-card ${reward.purchased ? 'purchased' : ''}`;
+                
+                // Format date
+                const date = new Date(reward.createdAt);
+                const dateString = date.toLocaleDateString('en-US', { 
+                    month: 'short', 
+                    day: 'numeric',
+                    year: 'numeric'
+                });
+                
+                rewardCard.innerHTML = `
+                    <div class="reward-header">
+                        <h3 class="reward-title">${reward.name}</h3>
+                        <span class="reward-cost">₹${reward.cost}</span>
+                    </div>
+                    <span class="reward-category">${reward.category}</span>
+                    <p class="reward-description">${reward.description || 'No description provided.'}</p>
+                    <div class="reward-footer">
+                        <span class="reward-date">Added: ${dateString}</span>
+                        <div class="reward-actions">
+                            ${!reward.purchased ? `
+                                <button class="btn btn-success purchase-btn" data-id="${reward.id}">
+                                    <i class="fas fa-shopping-cart"></i> Purchase
+                                </button>
+                            ` : `
+                                <span class="purchase-date">Purchased: ${new Date(reward.purchasedDate).toLocaleDateString()}</span>
+                            `}
+                            <button class="icon-btn edit-reward-btn" data-id="${reward.id}" title="Edit Reward">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="icon-btn delete-reward-btn" data-id="${reward.id}" title="Delete Reward">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                grid.appendChild(rewardCard);
+            });
+            
+            // Show/hide empty state
+            if (filteredRewards.length === 0) {
+                document.getElementById('rewards-empty-state').style.display = 'block';
+            } else {
+                document.getElementById('rewards-empty-state').style.display = 'none';
+            }
+            
+            // Add event listeners
+            document.querySelectorAll('.purchase-btn').forEach(btn => {
+                btn.addEventListener('click', handlePurchaseReward);
+            });
+            
+            document.querySelectorAll('.edit-reward-btn').forEach(btn => {
+                btn.addEventListener('click', handleEditReward);
+            });
+            
+            document.querySelectorAll('.delete-reward-btn').forEach(btn => {
+                btn.addEventListener('click', handleDeleteReward);
+            });
+        }
+
+        // Handle add reward
+        function handleAddReward() {
+            document.getElementById('reward-modal-title').textContent = 'Add New Reward';
+            document.getElementById('reward-form').reset();
+            document.getElementById('reward-id').value = '';
+            document.getElementById('reward-modal').classList.add('active');
+        }
+
+        // Handle edit reward
+        function handleEditReward(e) {
+            const rewardId = parseInt(e.currentTarget.dataset.id);
+            const reward = rewards.find(r => r.id === rewardId);
+            
+            if (!reward) return;
+            
+            document.getElementById('reward-modal-title').textContent = 'Edit Reward';
+            document.getElementById('reward-id').value = reward.id;
+            document.getElementById('reward-name').value = reward.name;
+            document.getElementById('reward-cost').value = reward.cost;
+            document.getElementById('reward-category').value = reward.category;
+            document.getElementById('reward-description').value = reward.description || '';
+            document.getElementById('reward-image').value = reward.imageUrl || '';
+            
+            document.getElementById('reward-modal').classList.add('active');
+        }
+
+        // Handle delete reward
+        function handleDeleteReward(e) {
+            const rewardId = parseInt(e.currentTarget.dataset.id);
+            const reward = rewards.find(r => r.id === rewardId);
+            
+            if (!reward) return;
+            
+            // Show confirmation modal
+            document.getElementById('confirm-message').textContent = 
+                `Are you sure you want to delete "${reward.name}"?`;
+            
+            document.getElementById('confirm-modal').classList.add('active');
+            
+            // Set up confirmation handler
+            const confirmHandler = () => {
+                rewards = rewards.filter(r => r.id !== rewardId);
+                saveData();
+                updateRewardsDisplay();
+                document.getElementById('confirm-modal').classList.remove('active');
+                document.getElementById('confirm-ok').removeEventListener('click', confirmHandler);
+            };
+            
+            document.getElementById('confirm-ok').addEventListener('click', confirmHandler, { once: true });
+        }
+
+        // Handle purchase reward
+        function handlePurchaseReward(e) {
+            const rewardId = parseInt(e.currentTarget.dataset.id);
+            const reward = rewards.find(r => r.id === rewardId);
+            
+            if (!reward) return;
+            
+            currentRewardToPurchase = reward;
+            
+            // Calculate balance after purchase
+            const balanceAfter = wallet - reward.cost;
+            
+            // Update purchase modal
+            document.getElementById('purchase-cost').textContent = reward.cost;
+            document.getElementById('current-balance').textContent = wallet;
+            document.getElementById('balance-after').textContent = balanceAfter;
+            document.getElementById('purchase-message').textContent = 
+                `Are you sure you want to purchase "${reward.name}"?`;
+            
+            // Show/hide insufficient funds message
+            const insufficientFunds = document.getElementById('insufficient-funds');
+            if (balanceAfter < 0) {
+                insufficientFunds.style.display = 'block';
+                document.getElementById('confirm-purchase').disabled = true;
+            } else {
+                insufficientFunds.style.display = 'none';
+                document.getElementById('confirm-purchase').disabled = false;
+            }
+            
+            document.getElementById('purchase-modal').classList.add('active');
+        }
+
+        // Confirm purchase
+        function confirmPurchase() {
+            if (!currentRewardToPurchase) return;
+            
+            const rewardIndex = rewards.findIndex(r => r.id === currentRewardToPurchase.id);
+            if (rewardIndex === -1) return;
+            
+            // Check if user has enough money
+            if (wallet < currentRewardToPurchase.cost) {
+                alert('Insufficient funds! Complete more habits to earn money.');
+                return;
+            }
+            
+            // Deduct cost from wallet
+            wallet -= currentRewardToPurchase.cost;
+            
+            // Mark reward as purchased
+            rewards[rewardIndex].purchased = true;
+            rewards[rewardIndex].purchasedDate = new Date().toISOString();
+            
+            // Save data
+            saveData();
+            
+            // Update UI
+            updateWalletDisplay();
+            updateRewardsDisplay();
+            updateProfileStats();
+            
+            // Show success message
+            alert(`Congratulations! You purchased "${currentRewardToPurchase.name}" for ₹${currentRewardToPurchase.cost}.`);
+            
+            // Close modal
+            document.getElementById('purchase-modal').classList.remove('active');
+            currentRewardToPurchase = null;
+        }
+
+        // Save reward from form
+        function saveReward(e) {
+            e.preventDefault();
+            
+            const rewardId = document.getElementById('reward-id').value;
+            const name = document.getElementById('reward-name').value.trim();
+            const cost = parseInt(document.getElementById('reward-cost').value);
+            const category = document.getElementById('reward-category').value;
+            const description = document.getElementById('reward-description').value.trim();
+            const imageUrl = document.getElementById('reward-image').value.trim();
+            
+            if (rewardId) {
+                // Edit existing reward
+                const index = rewards.findIndex(r => r.id === parseInt(rewardId));
+                if (index !== -1) {
+                    rewards[index].name = name;
+                    rewards[index].cost = cost;
+                    rewards[index].category = category;
+                    rewards[index].description = description;
+                    rewards[index].imageUrl = imageUrl;
+                }
+            } else {
+                // Add new reward
+                const newReward = {
+                    id: Date.now(),
+                    name: name,
+                    cost: cost,
+                    category: category,
+                    description: description,
+                    imageUrl: imageUrl,
+                    purchased: false,
+                    createdAt: new Date().toISOString(),
+                    purchasedDate: null
+                };
+                
+                rewards.push(newReward);
+            }
+            
+            // Save and update UI
+            saveData();
+            updateRewardsDisplay();
+            
+            // Close modal
+            document.getElementById('reward-modal').classList.remove('active');
+        }
+
+        // Profile Picture Functions
+        function handleUploadProfile() {
+            document.getElementById('profile-modal').classList.add('active');
+        }
+
+        // Handle placeholder selection
+        document.querySelectorAll('.placeholder-option').forEach(option => {
+            option.addEventListener('click', function() {
+                const imageType = this.dataset.image;
+                // Store the gradient style
+                const gradient = this.querySelector('.placeholder-avatar').style.background;
+                document.getElementById('profile-upload').value = '';
+                document.getElementById('save-profile').dataset.imageType = imageType;
+                document.getElementById('save-profile').dataset.gradient = gradient;
+            });
+        });
+
+        // Save profile picture
+        function saveProfilePicture() {
+            const fileInput = document.getElementById('profile-upload');
+            const saveButton = document.getElementById('save-profile');
+            
+            if (fileInput.files && fileInput.files[0]) {
+                // Handle file upload
+                const file = fileInput.files[0];
+                const reader = new FileReader();
+                
+                reader.onload = function(e) {
+                    profile.profilePicture = e.target.result;
+                    saveData();
+                    loadProfilePicture();
+                    document.getElementById('profile-modal').classList.remove('active');
+                    alert('Profile picture uploaded successfully!');
+                };
+                
+                reader.readAsDataURL(file);
+            } else if (saveButton.dataset.gradient) {
+                // Handle placeholder selection
+                profile.profilePicture = saveButton.dataset.gradient;
+                saveData();
+                loadProfilePicture();
+                document.getElementById('profile-modal').classList.remove('active');
+                alert('Profile picture updated successfully!');
+            } else {
+                alert('Please select a file or choose a placeholder image.');
+            }
+        }
+
+        // Handle edit detail
+        function handleEditDetail(e) {
+            const field = e.currentTarget.dataset.field;
+            editingField = field;
+            
+            // Get current value
+            const currentValue = document.getElementById(`detail-${field}`).textContent;
+            
+            // Set modal values
+            const fieldLabels = {
+                'name': 'Full Name',
+                'birthday': 'Birthday',
+                'email': 'Email Address',
+                'location': 'Location',
+                'goal': 'Main Goal'
+            };
+            
+            document.getElementById('edit-detail-title').textContent = `Edit ${fieldLabels[field]}`;
+            document.getElementById('edit-field-label').textContent = fieldLabels[field];
+            document.getElementById('edit-field').value = field;
+            document.getElementById('edit-field-value').value = currentValue;
+            
+            document.getElementById('edit-detail-modal').classList.add('active');
+        }
+
+        // Save edited detail
+        function saveEditedDetail(e) {
+            e.preventDefault();
+            
+            const field = document.getElementById('edit-field').value;
+            const value = document.getElementById('edit-field-value').value.trim();
+            
+            if (!value) {
+                alert('Please enter a value.');
+                return;
+            }
+            
+            // Update profile data
+            profile[field] = value;
+            
+            // Save data
+            saveData();
+            
+            // Update UI
+            updateProfileDisplay();
+            
+            // Close modal
+            document.getElementById('edit-detail-modal').classList.remove('active');
+            editingField = null;
+        }
+
+        // Initialize quick links
+        function initQuickLinks() {
+            renderQuickLinks();
+        }
+
+        // Render quick links
+        function renderQuickLinks() {
+            const list = document.getElementById('quick-links-list');
+            list.innerHTML = '';
+            
+            if (quickLinks.length === 0) {
+                document.getElementById('empty-links').style.display = 'block';
+                return;
+            }
+            
+            document.getElementById('empty-links').style.display = 'none';
+            
+            quickLinks.forEach(link => {
+                const li = document.createElement('li');
+                li.className = 'quick-link-item';
+                li.innerHTML = `
+                    <a href="${link.url}" target="_blank" rel="noopener noreferrer">
+                        <i class="fas fa-external-link-alt"></i> ${link.name}
+                    </a>
+                    <div class="link-actions">
+                        <button class="icon-btn delete-link-btn" data-id="${link.id}" title="Delete Link">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                `;
+                list.appendChild(li);
+            });
+            
+            // Add event listeners to delete buttons
+            document.querySelectorAll('.delete-link-btn').forEach(btn => {
+                btn.addEventListener('click', handleDeleteLink);
+            });
+        }
+
+        // Handle add quick link
+        function handleAddLink() {
+            document.getElementById('link-form').reset();
+            document.getElementById('link-modal').classList.add('active');
+        }
+
+        // Handle delete quick link
+        function handleDeleteLink(e) {
+            const linkId = parseInt(e.currentTarget.dataset.id);
+            
+            // Show confirmation modal
+            document.getElementById('confirm-message').textContent = 
+                'Are you sure you want to delete this quick link?';
+            
+            document.getElementById('confirm-modal').classList.add('active');
+            
+            // Set up confirmation handler
+            const confirmHandler = () => {
+                quickLinks = quickLinks.filter(link => link.id !== linkId);
+                saveData();
+                renderQuickLinks();
+                document.getElementById('confirm-modal').classList.remove('active');
+                document.getElementById('confirm-ok').removeEventListener('click', confirmHandler);
+            };
+            
+            document.getElementById('confirm-ok').addEventListener('click', confirmHandler, { once: true });
+        }
+
+        // Save quick link
+        function saveLink(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('link-name').value.trim();
+            let url = document.getElementById('link-url').value.trim();
+            
+            if (!url.startsWith('http')) {
+                url = 'https://' + url;
+            }
+            
+            const newLink = {
+                id: Date.now(),
+                name: name,
+                url: url
+            };
+            
+            quickLinks.push(newLink);
+            saveData();
+            renderQuickLinks();
+            
+            document.getElementById('link-modal').classList.remove('active');
+        }
+
+        // Update statistics
+        function updateStats() {
+            const today = new Date().getDay();
+            let completedToday = 0;
+            let completedWeek = 0;
+            let totalPossible = 0;
+            
+            habits.forEach(habit => {
+                // Check if today is an active day for this habit
+                if (habit.activeDays.includes(today.toString())) {
+                    totalPossible++;
+                    if (habit.days[today]) {
+                        completedToday++;
+                    }
+                }
+                
+                // Count completed days for the week
+                habit.days.forEach((completed, dayIndex) => {
+                    if (habit.activeDays.includes(dayIndex.toString())) {
+                        totalPossible++;
+                        if (completed) {
+                            completedWeek++;
+                        }
+                    }
+                });
+            });
+            
+            // Update UI
+            document.getElementById('completed-today').textContent = completedToday;
+            document.getElementById('completed-week').textContent = completedWeek;
+            document.getElementById('total-habits').textContent = habits.length;
+            
+            const successRate = totalPossible > 0 ? Math.round((completedWeek / totalPossible) * 100) : 0;
+            document.getElementById('success-rate').textContent = `${successRate}%`;
+            
+            // Update progress bar
+            const progressFill = document.getElementById('weekly-progress-fill');
+            const progressText = document.getElementById('weekly-progress-text');
+            progressFill.style.width = `${successRate}%`;
+            progressText.textContent = `${successRate}% Complete`;
+        }
+
+        // Save all data to localStorage
+        function saveData() {
+            localStorage.setItem('habits', JSON.stringify(habits));
+            localStorage.setItem('rewards', JSON.stringify(rewards));
+            localStorage.setItem('profile', JSON.stringify(profile));
+            localStorage.setItem('quickLinks', JSON.stringify(quickLinks));
+            localStorage.setItem('wallet', wallet.toString());
+        }
+
+        // Initialize modals
+        function initModals() {
+            const habitModal = document.getElementById('habit-modal');
+            const rewardModal = document.getElementById('reward-modal');
+            const linkModal = document.getElementById('link-modal');
+            const profileModal = document.getElementById('profile-modal');
+            const editDetailModal = document.getElementById('edit-detail-modal');
+            const confirmModal = document.getElementById('confirm-modal');
+            const purchaseModal = document.getElementById('purchase-modal');
+            
+            // Close modals when clicking outside
+            [habitModal, rewardModal, linkModal, profileModal, editDetailModal, confirmModal, purchaseModal].forEach(modal => {
+                modal.addEventListener('click', function(e) {
+                    if (e.target === this) {
+                        this.classList.remove('active');
+                    }
+                });
+            });
+            
+            // Close buttons
+            document.getElementById('close-modal').addEventListener('click', () => {
+                habitModal.classList.remove('active');
+            });
+            
+            document.getElementById('close-reward-modal').addEventListener('click', () => {
+                rewardModal.classList.remove('active');
+            });
+            
+            document.getElementById('close-link-modal').addEventListener('click', () => {
+                linkModal.classList.remove('active');
+            });
+            
+            document.getElementById('close-profile-modal').addEventListener('click', () => {
+                profileModal.classList.remove('active');
+            });
+            
+            document.getElementById('close-edit-modal').addEventListener('click', () => {
+                editDetailModal.classList.remove('active');
+            });
+            
+            document.getElementById('confirm-cancel').addEventListener('click', () => {
+                confirmModal.classList.remove('active');
+            });
+            
+            document.getElementById('cancel-purchase').addEventListener('click', () => {
+                purchaseModal.classList.remove('active');
+                currentRewardToPurchase = null;
+            });
+            
+            // Cancel buttons
+            document.getElementById('cancel-habit').addEventListener('click', () => {
+                habitModal.classList.remove('active');
+            });
+            
+            document.getElementById('cancel-reward').addEventListener('click', () => {
+                rewardModal.classList.remove('active');
+            });
+            
+            document.getElementById('cancel-link').addEventListener('click', () => {
+                linkModal.classList.remove('active');
+            });
+            
+            document.getElementById('cancel-profile').addEventListener('click', () => {
+                profileModal.classList.remove('active');
+            });
+            
+            document.getElementById('cancel-edit').addEventListener('click', () => {
+                editDetailModal.classList.remove('active');
+            });
+            
+            // Form submissions
+            document.getElementById('habit-form').addEventListener('submit', saveHabit);
+            document.getElementById('reward-form').addEventListener('submit', saveReward);
+            document.getElementById('link-form').addEventListener('submit', saveLink);
+            document.getElementById('edit-detail-form').addEventListener('submit', saveEditedDetail);
+            
+            // Profile picture save
+            document.getElementById('save-profile').addEventListener('click', saveProfilePicture);
+            
+            // Purchase confirmation
+            document.getElementById('confirm-purchase').addEventListener('click', confirmPurchase);
+        }
+
+        // Initialize event listeners
+        function initEventListeners() {
+            // Navigation links
+            document.getElementById('dashboard-link').addEventListener('click', (e) => {
+                e.preventDefault();
+                switchPage('dashboard');
+            });
+            
+            document.getElementById('rewards-link').addEventListener('click', (e) => {
+                e.preventDefault();
+                switchPage('rewards');
+            });
+            
+            document.getElementById('myself-link').addEventListener('click', (e) => {
+                e.preventDefault();
+                switchPage('myself');
+            });
+            
+            // Buttons
+            document.getElementById('add-habit-btn').addEventListener('click', handleAddHabit);
+            document.getElementById('reset-week-btn').addEventListener('click', () => {
+                document.getElementById('confirm-message').textContent = 
+                    'Are you sure you want to reset this week\'s progress? This will uncheck all checkboxes but keep your wallet balance.';
+                
+                document.getElementById('confirm-modal').classList.add('active');
+                
+                const confirmHandler = () => {
+                    resetWeek();
+                    document.getElementById('confirm-modal').classList.remove('active');
+                    document.getElementById('confirm-ok').removeEventListener('click', confirmHandler);
+                };
+                
+                document.getElementById('confirm-ok').addEventListener('click', confirmHandler, { once: true });
+            });
+            
+            document.getElementById('add-reward-btn').addEventListener('click', handleAddReward);
+            document.getElementById('add-link-btn').addEventListener('click', handleAddLink);
+            
+            // Profile buttons
+            document.getElementById('upload-profile-btn').addEventListener('click', handleUploadProfile);
+            document.getElementById('edit-details-btn').addEventListener('click', () => {
+                // Enable inline editing for all fields
+                document.querySelectorAll('.edit-detail').forEach(btn => {
+                    btn.click();
+                });
+            });
+            
+            // Edit detail buttons
+            document.querySelectorAll('.edit-detail').forEach(btn => {
+                btn.addEventListener('click', handleEditDetail);
+            });
+            
+            // Tabs
+            document.getElementById('available-rewards-tab').addEventListener('click', () => {
+                switchRewardsTab('available');
+            });
+            
+            document.getElementById('purchased-rewards-tab').addEventListener('click', () => {
+                switchRewardsTab('purchased');
+            });
+            
+            document.getElementById('all-rewards-tab').addEventListener('click', () => {
+                switchRewardsTab('all');
+            });
+        }
+
+        // Switch page
+        function switchPage(page) {
+            // Hide all sections
+            document.querySelectorAll('.page-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Show selected section
+            document.getElementById(`${page}-section`).classList.add('active');
+            
+            // Update active nav
+            setActiveNav(page);
+            
+            // Update wallet display if needed
+            if (page === 'rewards') {
+                updateRewardsDisplay();
+            }
+            
+            // Update profile stats if needed
+            if (page === 'myself') {
+                updateProfileStats();
+            }
+        }
+
+        // Switch rewards tab
+        function switchRewardsTab(tab) {
+            currentTab = tab;
+            
+            // Update active tab
+            document.querySelectorAll('.tab').forEach(tabElement => {
+                tabElement.classList.remove('active');
+            });
+            
+            if (tab === 'available') {
+                document.getElementById('available-rewards-tab').classList.add('active');
+            } else if (tab === 'purchased') {
+                document.getElementById('purchased-rewards-tab').classList.add('active');
+            } else {
+                document.getElementById('all-rewards-tab').classList.add('active');
+            }
+            
+            // Update display
+            updateRewardsDisplay();
+        }
+
+        // Set active navigation
+        function setActiveNav(section) {
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            document.getElementById(`${section}-link`).classList.add('active');
+        }
+
+        // Auto-save feature
+        setInterval(() => {
+            saveData();
+            console.log('Auto-saved at', new Date().toLocaleTimeString());
+        }, 30000); // Save every 30 seconds
+
+        // Handle beforeunload to ensure data is saved
+        window.addEventListener('beforeunload', () => {
+            saveData();
+        });
+
+        // Add some sample data if empty
+        if (habits.length === 0) {
+            habits = [
+                {
+                    id: 1,
+                    name: 'Morning Exercise',
+                    category: 'health',
+                    activeDays: ['1', '2', '3', '4', '5'], // Mon-Fri
+                    days: [false, true, false, true, false, false, false], // Sample data
+                    createdAt: '2026-01-01'
+                },
+                {
+                    id: 2,
+                    name: 'Read 30 Minutes',
+                    category: 'learning',
+                    activeDays: ['0', '1', '2', '3', '4', '5', '6'], // All days
+                    days: [false, false, false, false, false, false, false],
+                    createdAt: '2026-01-01'
+                },
+                {
+                    id: 3,
+                    name: 'Meditation',
+                    category: 'mindfulness',
+                    activeDays: ['0', '2', '4', '6'], // Sun, Tue, Thu, Sat
+                    days: [false, false, false, false, false, false, false],
+                    createdAt: '2026-01-01'
+                }
+            ];
+        }
+        
+        if (rewards.length === 0) {
+            rewards = [
+                {
+                    id: 1,
+                    name: 'Watch a Movie',
+                    cost: 200,
+                    category: 'entertainment',
+                    description: 'Go to cinema or rent a movie at home',
+                    purchased: false,
+                    createdAt: '2026-01-01',
+                    purchasedDate: null
+                },
+                {
+                    id: 2,
+                    name: 'Buy a Book',
+                    cost: 150,
+                    category: 'shopping',
+                    description: 'Purchase a new book to read',
+                    purchased: false,
+                    createdAt: '2026-01-01',
+                    purchasedDate: null
+                },
+                {
+                    id: 3,
+                    name: 'Ice Cream Treat',
+                    cost: 50,
+                    category: 'food',
+                    description: 'Enjoy your favorite ice cream flavor',
+                    purchased: false,
+                    createdAt: '2026-01-01',
+                    purchasedDate: null
+                }
+            ];
+        }
+        
+        saveData();
+        renderHabitsTable();
+        updateRewardsDisplay();
+        updateProfileDisplay();
+        updateStats();
+    </script>
+</body>
+</html>
